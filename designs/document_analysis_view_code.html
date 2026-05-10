@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LexiMap - Analysis View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#00e383",
+                        "surface": "#101417",
+                        "surface-container": "#1c2024",
+                        "on-tertiary-fixed": "#00210e",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#000d04",
+                        "secondary": "#b3c5ff",
+                        "surface-container-highest": "#323539",
+                        "secondary-container": "#005dea",
+                        "surface-variant": "#323539",
+                        "tertiary-fixed-dim": "#00e383",
+                        "surface-tint": "#c8c6c7",
+                        "on-surface-variant": "#c7c6ca",
+                        "surface-bright": "#36393e",
+                        "on-background": "#e0e2e8",
+                        "primary-fixed": "#e5e2e3",
+                        "surface-container-high": "#272a2e",
+                        "on-surface": "#e0e2e8",
+                        "on-primary-container": "#7a797a",
+                        "secondary-fixed": "#dae1ff",
+                        "surface-container-low": "#181c20",
+                        "background": "#101417",
+                        "on-secondary-fixed-variant": "#003fa4",
+                        "on-primary-fixed": "#1c1b1c",
+                        "on-secondary-container": "#e2e7ff",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "on-tertiary-fixed-variant": "#00522c",
+                        "outline-variant": "#46464a",
+                        "on-primary-fixed-variant": "#474647",
+                        "primary-fixed-dim": "#c8c6c7",
+                        "surface-dim": "#101417",
+                        "on-secondary": "#002b75",
+                        "inverse-primary": "#5f5e5f",
+                        "primary": "#c8c6c7",
+                        "inverse-on-surface": "#2d3135",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#008c4e",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#0a0a0b",
+                        "inverse-surface": "#e0e2e8",
+                        "on-tertiary": "#00391d",
+                        "tertiary-fixed": "#5bffa1",
+                        "outline": "#919094",
+                        "surface-container-lowest": "#0b0f12",
+                        "on-primary": "#313031",
+                        "on-secondary-fixed": "#001849",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "safe-area-bottom": "120px",
+                        "lg": "48px",
+                        "xl": "80px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Inter"],
+                        "code-cite": ["Space Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "fontWeight": "700"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "code-cite": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .neubrutalist-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neubrutalist-shadow-hover:hover {
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+            transform: translate(4px, 4px);
+        }
+        .glass-card {
+            background-color: rgba(28, 32, 36, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface/70 backdrop-blur-xl font-h3 text-h3 border-b border-white/10 transition-all duration-200 flex justify-between items-center px-md py-sm w-full z-20 absolute top-0">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+<span class="font-h3 text-h3 font-bold text-primary tracking-tight">LexiMap</span>
+</div>
+<div class="hidden md:flex gap-md font-label-caps text-label-caps uppercase">
+<span class="text-on-surface-variant hover:text-secondary cursor-pointer transition-colors">Dashboard</span>
+<span class="text-on-surface-variant hover:text-secondary cursor-pointer transition-colors">Graph</span>
+<span class="text-primary border-b-2 border-primary pb-1 cursor-pointer">Scan</span>
+<span class="text-on-surface-variant hover:text-secondary cursor-pointer transition-colors">Chat</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="bg-secondary text-on-secondary-fixed border-2 border-on-secondary-fixed neubrutalist-shadow px-4 py-2 font-label-caps text-label-caps uppercase transition-all active:translate-x-1 active:translate-y-1 active:shadow-none">Export</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col lg:flex-row mt-[72px] mb-[80px] lg:mb-0 overflow-hidden relative z-10">
+<!-- Left Panel: Original Document -->
+<section class="flex-1 border-r border-outline-variant bg-surface-container-low overflow-y-auto p-md relative">
+<div class="sticky top-0 bg-surface-container-low/90 backdrop-blur-md pb-sm mb-md border-b border-outline-variant z-10">
+<h2 class="font-h3 text-h3 text-primary">Master Service Agreement_v4.pdf</h2>
+<div class="flex gap-xs mt-xs">
+<span class="px-2 py-1 bg-surface-container-highest rounded text-on-surface-variant font-code-cite text-code-cite text-xs">Pg 14/42</span>
+<span class="px-2 py-1 bg-surface-container-highest rounded text-on-surface-variant font-code-cite text-code-cite text-xs">Section 7.2</span>
+</div>
+</div>
+<div class="prose prose-invert max-w-none font-body-md text-on-surface-variant space-y-md">
+<p>
+                    7.2. <span class="bg-error/20 border-l-2 border-error pl-1 inline-block">Limitation of Liability.</span> IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL OR EXEMPLARY DAMAGES (INCLUDING BUT NOT LIMITED TO DAMAGES FOR LOSS OF PROFITS, LOSS OF REVENUES, LOSS OF DATA OR LOSS OF USE), WHETHER IN AN ACTION IN CONTRACT, TORT (INCLUDING NEGLIGENCE) OR OTHERWISE, EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+                </p>
+<p class="relative">
+<span class="absolute -left-sm top-1 w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(0,227,131,0.6)]"></span>
+                    7.3. Cap on Liability. The aggregate liability of Provider under this Agreement shall not exceed the total fees paid by Customer to Provider during the twelve (12) months immediately preceding the event giving rise to the claim.
+                </p>
+<p>
+                    7.4. <span class="bg-error-container/30 border-l-2 border-error pl-1 inline-block">Indemnification.</span> Provider agrees to defend, indemnify and hold harmless Customer, its affiliates and their respective officers, directors, employees and agents from and against any and all third-party claims, liabilities, damages, losses, costs and expenses (including reasonable attorneys' fees) arising out of or resulting from Provider's gross negligence, willful misconduct, or breach of its confidentiality obligations under Section 5.
+                </p>
+<p class="relative">
+<span class="absolute -left-sm top-1 w-2 h-2 rounded-full bg-[#ffb4ab] shadow-[0_0_8px_rgba(255,180,171,0.6)]"></span>
+                    7.5. Force Majeure. Neither party shall be liable for any delay or failure in performance (except for payment obligations) due to events outside the defaulting party's reasonable control, including without limitation acts of God, earthquake, labor disputes, shortages of supplies, riots, war, fire, epidemics, or delays of common carriers.
+                </p>
+<p>
+                    7.6. Insurance. Provider shall maintain, at its own expense, during the term of this Agreement, commercial general liability insurance with limits of not less than $1,000,000 per occurrence and $2,000,000 in the aggregate.
+                </p>
+</div>
+</section>
+<!-- Right Panel: AI Summary & Analysis -->
+<section class="flex-1 bg-surface-container relative overflow-y-auto p-md pb-[140px]">
+<div class="sticky top-0 bg-surface-container/90 backdrop-blur-md pb-sm mb-md z-10 flex justify-between items-end border-b border-outline-variant">
+<div>
+<h2 class="font-h2 text-h2 text-primary">Clause Analysis</h2>
+<p class="font-body-md text-on-surface-variant">Liability &amp; Indemnification Block</p>
+</div>
+<!-- Plain English Toggle -->
+<div class="flex items-center gap-xs bg-surface-container-highest p-1 rounded-sm border border-outline-variant neubrutalist-shadow">
+<span class="font-label-caps text-label-caps text-on-surface-variant px-2">LEGAL</span>
+<div class="w-12 h-6 bg-secondary-container relative cursor-pointer border border-on-secondary-fixed">
+<div class="absolute right-0 top-0 w-6 h-full bg-secondary border-l border-on-secondary-fixed transition-all"></div>
+</div>
+<span class="font-label-caps text-label-caps text-primary px-2 font-bold">PLAIN</span>
+</div>
+</div>
+<!-- Analysis Nodes -->
+<div class="space-y-sm">
+<!-- Node 1 (High Risk) -->
+<div class="glass-card p-sm border-l-4 border-l-error relative neubrutalist-shadow transition-transform neubrutalist-shadow-hover cursor-pointer">
+<div class="flex justify-between items-start mb-xs">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-h3 text-h3 text-error">Mutual Liability Waiver</span>
+</div>
+<span class="font-code-cite text-code-cite bg-surface-container-lowest text-on-surface px-2 py-1 border border-outline-variant rounded-sm flex items-center gap-1 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[14px]">link</span> Sec 7.2
+                        </span>
+</div>
+<p class="font-body-lg text-on-surface mb-xs">
+                        Neither side can sue for indirect or consequential damages (like lost profits).
+                    </p>
+<div class="bg-error-container/20 p-xs text-on-error-container font-body-md text-sm border border-error/30 mt-xs rounded-sm">
+<strong>Risk:</strong> This is standard, but prevents claiming lost revenue if they breach the contract.
+                    </div>
+</div>
+<!-- Node 2 (Medium Risk) -->
+<div class="glass-card p-sm border-l-4 border-l-[#ffb4ab] relative neubrutalist-shadow transition-transform neubrutalist-shadow-hover cursor-pointer">
+<div class="flex justify-between items-start mb-xs">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[#ffb4ab]" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="font-h3 text-h3 text-[#ffb4ab]">Indemnification Scope</span>
+</div>
+<span class="font-code-cite text-code-cite bg-surface-container-lowest text-on-surface px-2 py-1 border border-outline-variant rounded-sm flex items-center gap-1 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[14px]">link</span> Sec 7.4
+                        </span>
+</div>
+<p class="font-body-lg text-on-surface mb-xs">
+                        They will pay your legal fees if they are grossly negligent or break confidentiality.
+                    </p>
+<div class="bg-surface-container-highest p-xs text-on-surface-variant font-body-md text-sm border border-outline-variant mt-xs rounded-sm">
+<strong>Note:</strong> Limited to "gross negligence" rather than standard negligence. Harder to prove.
+                    </div>
+</div>
+<!-- Node 3 (Low Risk) -->
+<div class="glass-card p-sm border-l-4 border-l-tertiary relative neubrutalist-shadow transition-transform neubrutalist-shadow-hover cursor-pointer">
+<div class="flex justify-between items-start mb-xs">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-h3 text-h3 text-tertiary">Liability Cap</span>
+</div>
+<span class="font-code-cite text-code-cite bg-surface-container-lowest text-on-surface px-2 py-1 border border-outline-variant rounded-sm flex items-center gap-1 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[14px]">link</span> Sec 7.3
+                        </span>
+</div>
+<p class="font-body-lg text-on-surface">
+                        Total payout is capped at whatever you paid them in the last 12 months. Standard market practice.
+                    </p>
+</div>
+</div>
+<!-- Floating Search/Input Ergonomic Zone -->
+<div class="absolute bottom-md left-md right-md z-20">
+<div class="bg-surface p-2 border-2 border-outline focus-within:border-secondary transition-colors neubrutalist-shadow flex items-center gap-sm rounded-sm">
+<span class="material-symbols-outlined text-on-surface-variant pl-2">search</span>
+<input class="bg-transparent border-none outline-none text-on-surface font-body-lg flex-1 placeholder-on-surface-variant/50 focus:ring-0" placeholder="Query this clause (e.g., 'Does this cover data breaches?')" type="text"/>
+<button class="bg-secondary text-on-secondary-fixed p-2 border border-on-secondary-fixed hover:bg-secondary-fixed transition-colors flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container/80 backdrop-blur-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-sm pb-8 pt-xs rounded-t-xl border-t-2 border-outline shadow-[0_-4px_0_0_rgba(0,0,0,1)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary transition-all duration-100">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-caps text-label-caps uppercase">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary transition-all duration-100">
+<span class="material-symbols-outlined mb-1">hub</span>
+<span class="font-label-caps text-label-caps uppercase">Graph</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary text-on-secondary-fixed border-2 border-on-secondary-fixed shadow-[2px_2px_0_0_rgba(0,0,0,1)] translate-x-[-2px] translate-y-[-2px] px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+<span class="font-label-caps text-label-caps uppercase">Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary transition-all duration-100">
+<span class="material-symbols-outlined mb-1">forum</span>
+<span class="font-label-caps text-label-caps uppercase">Chat</span>
+</div>
+</nav>
+</body></html>

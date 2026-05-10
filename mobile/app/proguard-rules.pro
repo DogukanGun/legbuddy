@@ -1,0 +1,4 @@
+-keep class com.leximap.app.data.remote.dto.** { *; }
+-keepattributes *Annotation*
+-dontwarn okhttp3.**
+-dontwarn retrofit2.**

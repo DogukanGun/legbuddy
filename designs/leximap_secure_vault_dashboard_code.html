@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LexiMap - Secure Vault</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#00e383",
+                        "surface": "#101417",
+                        "surface-container": "#1c2024",
+                        "on-tertiary-fixed": "#00210e",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#000d04",
+                        "secondary": "#b3c5ff",
+                        "surface-container-highest": "#323539",
+                        "secondary-container": "#005dea",
+                        "surface-variant": "#323539",
+                        "tertiary-fixed-dim": "#00e383",
+                        "surface-tint": "#c8c6c7",
+                        "on-surface-variant": "#c7c6ca",
+                        "surface-bright": "#36393e",
+                        "on-background": "#e0e2e8",
+                        "primary-fixed": "#e5e2e3",
+                        "surface-container-high": "#272a2e",
+                        "on-surface": "#e0e2e8",
+                        "on-primary-container": "#7a797a",
+                        "secondary-fixed": "#dae1ff",
+                        "surface-container-low": "#181c20",
+                        "background": "#101417",
+                        "on-secondary-fixed-variant": "#003fa4",
+                        "on-primary-fixed": "#1c1b1c",
+                        "on-secondary-container": "#e2e7ff",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "on-tertiary-fixed-variant": "#00522c",
+                        "outline-variant": "#46464a",
+                        "on-primary-fixed-variant": "#474647",
+                        "primary-fixed-dim": "#c8c6c7",
+                        "surface-dim": "#101417",
+                        "on-secondary": "#002b75",
+                        "inverse-primary": "#5f5e5f",
+                        "primary": "#c8c6c7",
+                        "inverse-on-surface": "#2d3135",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#008c4e",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#0a0a0b",
+                        "inverse-surface": "#e0e2e8",
+                        "on-tertiary": "#00391d",
+                        "tertiary-fixed": "#5bffa1",
+                        "outline": "#919094",
+                        "surface-container-lowest": "#0b0f12",
+                        "on-primary": "#313031",
+                        "on-secondary-fixed": "#001849",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "safe-area-bottom": "120px",
+                        "lg": "48px",
+                        "xl": "80px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Inter"],
+                        "code-cite": ["Space Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "fontWeight": "700"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "code-cite": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background-color: rgba(20, 20, 22, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neubrutalist-node {
+            box-shadow: 4px 4px 0 0 rgba(0,0,0,1);
+            transition: box-shadow 0.1s ease, transform 0.1s ease;
+        }
+        .neubrutalist-node:active {
+            box-shadow: 0px 0px 0 0 rgba(0,0,0,1);
+            transform: translate(4px, 4px);
+        }
+        .neubrutalist-node-tertiary {
+            box-shadow: 4px 4px 0 0 var(--tw-colors-tertiary);
+        }
+        .neubrutalist-node-error {
+            box-shadow: 4px 4px 0 0 var(--tw-colors-error);
+        }
+        .neubrutalist-node-secondary {
+            box-shadow: 4px 4px 0 0 var(--tw-colors-secondary);
+        }
+        
+        /* High-Risk Glow */
+        .glow-error {
+            box-shadow: 4px 4px 0 0 rgba(0,0,0,1), 0 0 20px rgba(255, 180, 171, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-safe-area-bottom">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-surface/70 backdrop-blur-xl border-b border-white/10 transition-all duration-200">
+<div class="flex justify-between items-center px-md py-sm w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary font-h3 text-h3" data-icon="account_tree">account_tree</span>
+<span class="font-h3 text-h3 font-bold text-primary tracking-tight">LexiMap</span>
+</div>
+<div class="hidden md:flex gap-md">
+<a class="font-label-caps text-label-caps uppercase text-primary hover:bg-surface-bright/50 px-3 py-2 rounded-DEFAULT transition-all duration-200" href="#">Dashboard</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-bright/50 px-3 py-2 rounded-DEFAULT transition-all duration-200" href="#">Vault</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-bright/50 px-3 py-2 rounded-DEFAULT transition-all duration-200" href="#">Scan</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-bright/50 px-3 py-2 rounded-DEFAULT transition-all duration-200" href="#">Chat</a>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-xl px-sm md:px-md max-w-7xl mx-auto h-full flex flex-col">
+<!-- Header Section -->
+<section class="mb-lg mt-md">
+<p class="font-code-cite text-code-cite text-secondary uppercase tracking-widest mb-base">Secure Vault</p>
+<h1 class="font-h1 text-h1 text-primary">Document Analysis</h1>
+</section>
+<!-- Dynamic Grid Layout -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-md mb-xl flex-1">
+<!-- Left Column: High Priority Alerts -->
+<div class="md:col-span-5 flex flex-col gap-sm">
+<!-- Document Card 1 (Ready for Analysis) -->
+<div class="glass-card rounded-lg p-md border-secondary/30 neubrutalist-node border-2 relative">
+<div class="absolute top-sm right-sm bg-secondary text-on-secondary-fixed font-code-cite text-code-cite px-2 py-1 rounded-sm">NEW</div>
+<div class="flex items-center gap-xs mb-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+<h3 class="font-h3 text-h3 text-secondary truncate">Master Service Agreement v2.pdf</h3>
+</div>
+<p class="font-body-md text-on-surface-variant mb-sm">Uploaded 2 hours ago by Sarah J. Pending security clearance and agent scan.</p>
+<div class="flex justify-between items-end">
+<div class="font-code-cite text-code-cite text-on-surface bg-surface-container px-2 py-1 rounded">READY</div>
+<button class="bg-secondary text-on-secondary-fixed border-2 border-on-secondary-fixed font-label-caps text-label-caps uppercase px-4 py-2 hover:bg-secondary-fixed transition-colors neubrutalist-node-secondary">Start Analysis</button>
+</div>
+</div>
+<!-- Document Card 2 (Reviewed) -->
+<div class="glass-card rounded-lg p-md border-outline-variant/30 neubrutalist-node border-2 relative">
+<div class="flex items-center gap-xs mb-sm">
+<span class="material-symbols-outlined text-outline" data-icon="description">description</span>
+<h3 class="font-h3 text-h3 text-primary truncate">Q3 Financial Disclosures.docx</h3>
+</div>
+<p class="font-body-md text-on-surface-variant mb-sm">Analysis completed on Oct 14. 2 anomalies detected in section 4.1.</p>
+<div class="flex justify-between items-end">
+<div class="font-code-cite text-code-cite text-on-surface bg-surface-container px-2 py-1 rounded">REVIEWED</div>
+<button class="bg-surface-container-high border-2 border-outline text-on-surface font-label-caps text-label-caps uppercase px-4 py-2 hover:bg-surface-bright transition-colors neubrutalist-node">View Insights</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Timeline/Feed -->
+<div class="md:col-span-7 glass-card rounded-lg p-md flex flex-col h-full">
+<h3 class="font-h3 text-h3 text-primary mb-md border-b border-white/10 pb-sm">Recent Activity</h3>
+<div class="flex-1 overflow-y-auto pr-sm space-y-md">
+<!-- Feed Item 1 -->
+<div class="flex gap-sm items-start relative before:absolute before:left-[11px] before:top-8 before:bottom-[-24px] before:w-px before:bg-white/10">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center shrink-0 z-10 border border-secondary">
+<div class="w-2 h-2 bg-secondary rounded-full"></div>
+</div>
+<div>
+<div class="flex items-baseline gap-xs mb-1">
+<span class="font-code-cite text-code-cite text-secondary">TODAY</span>
+<span class="font-body-md text-on-surface-variant text-sm">14:00Z</span>
+</div>
+<p class="font-body-lg text-body-lg text-primary mb-1">Analysis Complete</p>
+<p class="font-body-md text-on-surface-variant">AI Agent finished scanning 'Master Lease Agreement'. 3 high-risk clauses flagged for review.</p>
+</div>
+</div>
+<!-- Feed Item 2 -->
+<div class="flex gap-sm items-start relative before:absolute before:left-[11px] before:top-8 before:bottom-[-24px] before:w-px before:bg-white/10">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center shrink-0 z-10 border border-outline">
+<div class="w-2 h-2 bg-outline rounded-full"></div>
+</div>
+<div>
+<div class="flex items-baseline gap-xs mb-1">
+<span class="font-code-cite text-code-cite text-outline">YESTERDAY</span>
+</div>
+<p class="font-body-lg text-body-lg text-primary mb-1">Document Uploaded</p>
+<p class="font-body-md text-on-surface-variant">System secured 'Employee Handbook 2023' into the encrypted vault.</p>
+</div>
+</div>
+<!-- Feed Item 3 -->
+<div class="flex gap-sm items-start">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center shrink-0 z-10 border border-outline">
+<div class="w-2 h-2 bg-outline rounded-full"></div>
+</div>
+<div>
+<div class="flex items-baseline gap-xs mb-1">
+<span class="font-code-cite text-code-cite text-outline">OCT 12</span>
+</div>
+<p class="font-body-lg text-body-lg text-primary mb-1">Proactive Alert</p>
+<p class="font-body-md text-on-surface-variant">Agent detected regulatory changes affecting 2 stored contracts.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-sm pb-8 pt-xs bg-surface-container/80 backdrop-blur-lg border-t-2 border-outline shadow-[0_-4px_0_0_rgba(0,0,0,1)] rounded-t-xl">
+<!-- Active -->
+<a class="flex flex-col items-center justify-center bg-secondary text-on-secondary-fixed border-2 border-on-secondary-fixed shadow-[2px_2px_0_0_rgba(0,0,0,1)] translate-x-[-2px] translate-y-[-2px] px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps uppercase">Dashboard</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="folder">folder</span>
+<span class="font-label-caps text-label-caps uppercase">Vault</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="document_scanner">document_scanner</span>
+<span class="font-label-caps text-label-caps uppercase">Scan</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="forum">forum</span>
+<span class="font-label-caps text-label-caps uppercase">Chat</span>
+</a>
+</nav>
+</body></html>

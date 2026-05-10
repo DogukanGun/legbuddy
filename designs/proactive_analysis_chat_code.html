@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LexiMap - Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#00e383",
+                      "surface": "#101417",
+                      "surface-container": "#1c2024",
+                      "on-tertiary-fixed": "#00210e",
+                      "error-container": "#93000a",
+                      "tertiary-container": "#000d04",
+                      "secondary": "#b3c5ff",
+                      "surface-container-highest": "#323539",
+                      "secondary-container": "#005dea",
+                      "surface-variant": "#323539",
+                      "tertiary-fixed-dim": "#00e383",
+                      "surface-tint": "#c8c6c7",
+                      "on-surface-variant": "#c7c6ca",
+                      "surface-bright": "#36393e",
+                      "on-background": "#e0e2e8",
+                      "primary-fixed": "#e5e2e3",
+                      "surface-container-high": "#272a2e",
+                      "on-surface": "#e0e2e8",
+                      "on-primary-container": "#7a797a",
+                      "secondary-fixed": "#dae1ff",
+                      "surface-container-low": "#181c20",
+                      "background": "#101417",
+                      "on-secondary-fixed-variant": "#003fa4",
+                      "on-primary-fixed": "#1c1b1c",
+                      "on-secondary-container": "#e2e7ff",
+                      "secondary-fixed-dim": "#b3c5ff",
+                      "on-tertiary-fixed-variant": "#00522c",
+                      "outline-variant": "#46464a",
+                      "on-primary-fixed-variant": "#474647",
+                      "primary-fixed-dim": "#c8c6c7",
+                      "surface-dim": "#101417",
+                      "on-secondary": "#002b75",
+                      "inverse-primary": "#5f5e5f",
+                      "primary": "#c8c6c7",
+                      "inverse-on-surface": "#2d3135",
+                      "error": "#ffb4ab",
+                      "on-tertiary-container": "#008c4e",
+                      "on-error-container": "#ffdad6",
+                      "primary-container": "#0a0a0b",
+                      "inverse-surface": "#e0e2e8",
+                      "on-tertiary": "#00391d",
+                      "tertiary-fixed": "#5bffa1",
+                      "outline": "#919094",
+                      "surface-container-lowest": "#0b0f12",
+                      "on-primary": "#313031",
+                      "on-secondary-fixed": "#001849",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "xs": "8px",
+                      "sm": "16px",
+                      "md": "24px",
+                      "safe-area-bottom": "120px",
+                      "lg": "48px",
+                      "xl": "80px"
+              },
+              "fontFamily": {
+                      "h2": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Space Grotesk"
+                      ],
+                      "h1": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "h3": [
+                              "Inter"
+                      ],
+                      "code-cite": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "h2": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "h1": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h3": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code-cite": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+        .glass-panel {
+            background-color: rgba(28, 32, 36, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neubrutalist-btn {
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+            transition: all 0.1s ease-in-out;
+        }
+        .neubrutalist-btn:active {
+            box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1);
+            transform: translate(4px, 4px);
+        }
+        
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-hidden relative">
+<!-- TopAppBar from JSON -->
+<header class="bg-surface/70 backdrop-blur-xl docked full-width top-0 border-b border-white/10 transition-all duration-200 z-40 fixed w-full">
+<div class="flex justify-between items-center px-md py-sm w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="account_tree">account_tree</span>
+<h1 class="font-h3 text-h3 font-bold text-primary tracking-tight">LexiMap</h1>
+</div>
+<!-- Desktop Nav (Hidden on mobile) -->
+<nav class="hidden md:flex gap-md">
+<a class="text-on-surface-variant hover:bg-surface-bright/50 px-3 py-2 rounded-lg transition-colors" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:bg-surface-bright/50 px-3 py-2 rounded-lg transition-colors" href="#">Graph</a>
+<a class="text-on-surface-variant hover:bg-surface-bright/50 px-3 py-2 rounded-lg transition-colors" href="#">Scan</a>
+<a class="text-primary hover:bg-surface-bright/50 px-3 py-2 rounded-lg transition-colors font-semibold" href="#">Chat</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-bright transition-colors border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-secondary-container overflow-hidden border-2 border-secondary neubrutalist-btn">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a person looking confident, set against a dark, minimalist background. The lighting highlights their features, suitable for a sleek, modern legal intelligence application. The mood is authoritative and sharp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTWy-EgjlJmZoVAP7-th05eiSingMQRSJqCirW65jhP_hPxilB5_M5J_m0Yn7uNXj_c2NAtrAl0PO_NsRXIxS4Yt9NX69IXnuZigxSzBH-VxJmORJytI9yiIevyLcxm4TLL1RAx3yznLG1O1_mGVEm34WRrVl2CJMiI7dgraGFo5miEVt6B5aDIlVa1uHweTe_ZF8-_dVLoeCsvB7RIe0dsfp6HELbY0mc68OHp9yFTsgzrgChuBOwsDBr1ic30rDHITgmt4OLFxk"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area - Visual context behind the chat -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-sm md:px-md pt-24 pb-[200px] md:pb-32 overflow-y-auto no-scrollbar relative flex flex-col justify-end">
+<div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col gap-md">
+<!-- Chat History Area -->
+<div class="flex flex-col gap-sm mb-sm">
+<!-- Proactive Bot Greeting & File Selection -->
+<div class="self-start max-w-[90%] md:max-w-[80%] mb-md">
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded bg-primary-container border border-primary/30 flex items-center justify-center shrink-0 mt-1 shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="glass-panel px-md py-sm rounded-2xl rounded-tl-sm">
+<p class="font-body-md text-body-md text-on-surface mb-3">
+                                Hello! I'm your Analysis Bot. I can help you analyze, cross-reference, and draft based on your documents. Select a file from your Saved Files to begin a new session.
+                            </p>
+<div class="flex flex-col gap-3">
+<button class="bg-surface-container-highest hover:bg-surface-bright border border-outline-variant text-on-surface px-4 py-3 rounded-lg text-sm font-code-cite flex items-center justify-between transition-colors neubrutalist-btn text-left">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="description">description</span>
+<div class="flex flex-col">
+<span class="font-semibold">Master_Lease_Agreement_2024.pdf</span>
+<span class="text-xs text-on-surface-variant opacity-80">Added 2 hours ago • 2.4 MB</span>
+</div>
+</div>
+<span class="bg-tertiary/20 text-tertiary border border-tertiary/30 px-2 py-1 rounded text-[10px] uppercase font-bold tracking-wider whitespace-nowrap">Analyze</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-bright border border-outline border-dashed text-on-surface-variant px-4 py-2 rounded-lg text-sm font-code-cite flex items-center justify-center gap-2 transition-colors w-full mt-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="folder_open">folder_open</span>
+                                Browse All Saved Files
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- System Message / Intro -->
+<div class="self-center glass-panel px-md py-xs rounded-full border border-white/5 mb-md">
+<p class="font-code-cite text-code-cite text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="lock">lock</span>
+                        Analysis Session Initialized // File: Master_Lease_Agreement_2024.pdf
+                    </p>
+</div>
+<!-- User Message -->
+<div class="self-end max-w-[85%] md:max-w-[70%]">
+<div class="bg-surface-container-high border border-outline-variant px-md py-sm rounded-2xl rounded-br-sm shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
+<p class="font-body-md text-body-md text-on-surface">Can I get my deposit back if I terminate early?</p>
+</div>
+<p class="font-code-cite text-[10px] text-on-surface-variant text-right mt-1 opacity-70">10:42 AM</p>
+</div>
+<!-- Agent Response -->
+<div class="self-start max-w-[90%] md:max-w-[80%]">
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded bg-primary-container border border-primary/30 flex items-center justify-center shrink-0 mt-1 shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="glass-panel px-md py-sm rounded-2xl rounded-tl-sm relative">
+<!-- Glow effect for high-risk/important info -->
+<div class="absolute -inset-[1px] rounded-2xl rounded-tl-sm bg-gradient-to-br from-tertiary/20 to-transparent opacity-50 z-[-1] blur-[2px]"></div>
+<p class="font-body-md text-body-md text-on-surface mb-3 leading-relaxed">
+                                Based on <span class="font-code-cite text-code-cite bg-surface-container-highest px-2 py-1 rounded border border-outline-variant inline-flex items-center gap-1 cursor-help"><span class="material-symbols-outlined text-[14px]" data-icon="description">description</span>Section 4.2</span> of the Master Lease Agreement, early termination forfeits the standard security deposit unless the landlord is in breach of contract.
+                            </p>
+<div class="bg-surface-container-lowest border-l-2 border-error p-3 mt-3 rounded-r">
+<p class="font-body-md text-body-md text-on-error-container">
+<strong class="font-semibold text-error">Warning:</strong> You are currently 6 months into a 12-month term. Forfeiture would total $4,500.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Actionable Suggestions -->
+<div class="ml-12 mt-2 flex flex-wrap gap-xs">
+<button class="bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-on-surface px-3 py-1.5 rounded text-sm font-code-cite flex items-center gap-1 transition-colors neubrutalist-btn">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="edit_document">edit_document</span>
+                        Draft Termination Email
+                    </button>
+<button class="bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-on-surface px-3 py-1.5 rounded text-sm font-code-cite flex items-center gap-1 transition-colors neubrutalist-btn">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="search">search</span>
+                        Find Breach Clauses
+                    </button>
+<button class="bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-on-surface px-3 py-1.5 rounded text-sm font-code-cite flex items-center gap-1 transition-colors neubrutalist-btn">
+<span class="material-symbols-outlined text-[16px]" data-icon="calculate">calculate</span>
+                        Calculate Penalty
+                    </button>
+</div>
+<!-- Typing Indicator -->
+<div class="self-start ml-12 mt-4 flex gap-1 items-center opacity-50">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Ergonomic Input / Bottom Sheet Area -->
+<div class="fixed bottom-safe-area-bottom md:bottom-md left-0 w-full z-40 px-sm md:px-md">
+<div class="max-w-3xl mx-auto">
+<div class="glass-panel p-2 rounded-xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+<!-- Plain English Toggle Area -->
+<div class="flex justify-between items-center px-2 pt-1 pb-3 mb-2 border-b border-white/10">
+<span class="font-code-cite text-code-cite text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="tune">tune</span>
+                        Query Parameters
+                    </span>
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Legalise</span>
+<div class="w-12 h-6 bg-surface-container-highest rounded border border-outline-variant relative cursor-pointer shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
+<div class="absolute right-0.5 top-0.5 w-5 h-[18px] bg-secondary border border-secondary-container flex items-center justify-center rounded-sm transition-transform">
+<!-- thumb -->
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-secondary uppercase">Plain English</span>
+</div>
+</div>
+<!-- Input Box -->
+<div class="flex items-end gap-2 relative">
+<button class="p-3 text-on-surface-variant hover:text-primary transition-colors shrink-0">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<div class="flex-1 bg-surface-container border-2 border-outline-variant focus-within:border-primary rounded-lg relative overflow-hidden transition-colors">
+<textarea class="w-full bg-transparent border-none text-on-surface font-body-lg p-3 focus:ring-0 resize-none max-h-32 min-h-[50px]" placeholder="Ask anything about the document..." rows="1"></textarea>
+</div>
+<button class="bg-secondary text-on-secondary-fixed p-3 rounded-lg flex items-center justify-center shrink-0 border-2 border-on-secondary-fixed neubrutalist-btn h-[50px] w-[50px]">
+<span class="material-symbols-outlined" data-icon="arrow_upward">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar from JSON (Mobile Only) -->
+<nav class="bg-surface-container/80 backdrop-blur-lg fixed bottom-0 w-full z-50 rounded-t-xl border-t-2 border-outline shadow-[0_-4px_0_0_rgba(0,0,0,1)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-sm pb-8 pt-xs md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="hub">hub</span>
+<span class="font-label-caps text-label-caps uppercase">Graph</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="document_scanner">document_scanner</span>
+<span class="font-label-caps text-label-caps uppercase">Scan</span>
+</a>
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center bg-secondary text-on-secondary-fixed border-2 border-on-secondary-fixed shadow-[2px_2px_0_0_rgba(0,0,0,1)] translate-x-[-2px] translate-y-[-2px] px-4 py-2 hover:text-secondary active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="forum" data-weight="fill" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="font-label-caps text-label-caps uppercase">Chat</span>
+</a>
+</nav>
+</body></html>
