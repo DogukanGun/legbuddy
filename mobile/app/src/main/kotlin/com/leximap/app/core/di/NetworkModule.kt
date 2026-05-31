@@ -4,8 +4,10 @@ import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFact
 import com.leximap.app.BuildConfig
 import com.leximap.app.core.network.AuthInterceptor
 import com.leximap.app.data.remote.api.AuthApiService
+import com.leximap.app.data.remote.api.ComplianceApiService
 import com.leximap.app.data.remote.api.JurisdictionApiService
 import com.leximap.app.data.remote.api.ScrapingApiService
+import com.leximap.app.data.remote.api.SearchApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -64,4 +66,14 @@ object NetworkModule {
     @Singleton
     fun provideScrapingApiService(retrofit: Retrofit): ScrapingApiService =
         retrofit.create(ScrapingApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideComplianceApiService(retrofit: Retrofit): ComplianceApiService =
+        retrofit.create(ComplianceApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideSearchApiService(retrofit: Retrofit): SearchApiService =
+        retrofit.create(SearchApiService::class.java)
 }

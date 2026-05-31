@@ -4,12 +4,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
-val LexiShapes = Shapes(
-    extraSmall  = RoundedCornerShape(0.dp),
-    small       = RoundedCornerShape(0.dp),
-    medium      = RoundedCornerShape(0.dp),
-    large       = RoundedCornerShape(0.dp),
-    extraLarge  = RoundedCornerShape(0.dp),
-)
+val CardShape      = RoundedCornerShape(20.dp)
+val ButtonShape    = RoundedCornerShape(14.dp)
+val InputShape     = RoundedCornerShape(14.dp)
+val ChipShape      = RoundedCornerShape(50.dp)
+val DialogShape    = RoundedCornerShape(24.dp)
+val GlassCardShape = RoundedCornerShape(20.dp)
 
-val GlassCardShape = RoundedCornerShape(4.dp)
+val LexiShapes = Shapes(
+    extraSmall  = RoundedCornerShape(14.dp),
+    small       = RoundedCornerShape(14.dp),
+    medium      = RoundedCornerShape(16.dp),
+    large       = RoundedCornerShape(20.dp),
+    extraLarge  = RoundedCornerShape(24.dp),
+)

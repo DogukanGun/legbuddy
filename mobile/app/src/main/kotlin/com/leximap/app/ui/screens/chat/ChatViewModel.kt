@@ -64,4 +64,9 @@ class ChatViewModel @Inject constructor(
     }
 
     fun togglePlainEnglish() = _uiState.update { it.copy(plainEnglish = !it.plainEnglish) }
+
+    fun selectJurisdiction(jurisdictionId: String) {
+        selectedJurisdictionId = jurisdictionId
+        _uiState.update { it.copy(messages = emptyList()) }
+    }
 }

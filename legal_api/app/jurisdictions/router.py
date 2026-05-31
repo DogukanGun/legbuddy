@@ -23,6 +23,7 @@ from app.jurisdictions.service import (
     list_jurisdictions,
 )
 from app.rag.models import IngestStatus, QueryRequest, QueryResponse
+from app.rag.guard import validate_legal_query
 
 logger = logging.getLogger(__name__)
 
@@ -51,12 +52,12 @@ async def create_j(
     return j
 
 
-@router.delete("/{jurisdiction_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{jurisdiction_id}", status_code=status.HTTP_204_NO_CONTENT, response_model=None)
 async def delete_j(
     jurisdiction_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
     _: User = Depends(get_admin_user),
-) -> None:
+):
     deleted = await delete_jurisdiction(db, jurisdiction_id)
     if not deleted:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Jurisdiction not found")
@@ -125,6 +126,15 @@ async def query(
         raise HTTPException(status_code=400, detail="Use /api/events for streaming")
 
     pipeline = await registry.get_or_create(str(jurisdiction_id))
+
+    # Guard layer: validate query is legal-related
+    is_legal, reason = await validate_legal_query(req.message, pipeline.llm)
+    if not is_legal:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=reason
+        )
+
     try:
         return await pipeline.query(req)
     except Exception as e:

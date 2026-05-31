@@ -167,19 +167,13 @@ class KnowledgeGraphBuilder:
         if G.number_of_nodes() < 4:
             return
         try:
-            from networkx.algorithms.community import girvan_newman  # type: ignore
-            comp = girvan_newman(G)
-            communities = None
-            for partition in comp:
-                communities = list(partition)
-                if len(communities) >= 8:
-                    break
-            if communities:
-                for cid, community_set in enumerate(communities):
-                    for node in community_set:
-                        if node in G:
-                            G.nodes[node]["community"] = cid
-                logger.info("Communities detected: %d", len(communities))
+            from networkx.algorithms.community import louvain_communities  # type: ignore
+            communities = louvain_communities(G, weight="weight", seed=42)
+            for cid, community_set in enumerate(communities):
+                for node in community_set:
+                    if node in G:
+                        G.nodes[node]["community"] = cid
+            logger.info("Communities detected: %d", len(communities))
         except Exception as e:
             logger.warning("Community detection failed: %s", e)
 

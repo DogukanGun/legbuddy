@@ -12,7 +12,7 @@ data class RegisterRequestDto(
 
 @Serializable
 data class LoginRequestDto(
-    val username: String,
+    val email: String,
     val password: String,
 )
 

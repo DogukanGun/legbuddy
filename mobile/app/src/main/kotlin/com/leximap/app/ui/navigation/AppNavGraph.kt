@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -20,9 +21,7 @@ import com.leximap.app.ui.screens.analysis.AnalysisScreen
 import com.leximap.app.ui.screens.auth.LoginScreen
 import com.leximap.app.ui.screens.auth.RegisterScreen
 import com.leximap.app.ui.screens.chat.ChatScreen
-import com.leximap.app.ui.screens.dashboard.DashboardScreen
 import com.leximap.app.ui.screens.scan.ScanScreen
-import com.leximap.app.ui.screens.vault.VaultScreen
 import com.leximap.app.ui.theme.Background
 import kotlinx.coroutines.flow.firstOrNull
 
@@ -31,15 +30,19 @@ fun AppNavGraph(tokenDataStore: AuthTokenDataStore) {
     val navController = rememberNavController()
     val backStack = navController.currentBackStackEntryAsState()
     val currentRoute = backStack.value?.destination?.route
+    val token = tokenDataStore.tokenFlow.collectAsState(initial = null).value
 
-    val showBottomBar = currentRoute in listOf(Screen.Dashboard.route, Screen.Graph.route, Screen.Scan.route)
+    val showBottomBar = currentRoute in listOf(Screen.Scan.route)
         || currentRoute?.startsWith("chat/") == true
 
-    LaunchedEffect(Unit) {
-        val token = tokenDataStore.tokenFlow.firstOrNull()
-        if (token != null) {
-            navController.navigate(Screen.Dashboard.route) {
+    LaunchedEffect(token) {
+        if (token != null && currentRoute == Screen.Login.route) {
+            navController.navigate(Screen.Chat.createRoute("default")) {
                 popUpTo(Screen.Login.route) { inclusive = true }
+            }
+        } else if (token == null && currentRoute != Screen.Login.route && currentRoute != Screen.Register.route) {
+            navController.navigate(Screen.Login.route) {
+                popUpTo(0) { inclusive = true }
             }
         }
     }
@@ -73,7 +76,7 @@ fun AppNavGraph(tokenDataStore: AuthTokenDataStore) {
                 composable(Screen.Login.route) {
                     LoginScreen(
                         onLoginSuccess  = {
-                            navController.navigate(Screen.Dashboard.route) {
+                            navController.navigate(Screen.Chat.createRoute("default")) {
                                 popUpTo(Screen.Login.route) { inclusive = true }
                             }
                         },
@@ -90,17 +93,6 @@ fun AppNavGraph(tokenDataStore: AuthTokenDataStore) {
                         },
                         onBack = { navController.popBackStack() },
                     )
-                }
-
-                composable(Screen.Dashboard.route) {
-                    DashboardScreen(
-                        onOpenVault = { navController.navigate(Screen.Vault.route) },
-                        onOpenChat  = { jId -> navController.navigate(Screen.Chat.createRoute(jId)) },
-                    )
-                }
-
-                composable(Screen.Graph.route) {
-                    Box(Modifier.fillMaxSize().background(Background))
                 }
 
                 composable(Screen.Scan.route) {
@@ -125,15 +117,15 @@ fun AppNavGraph(tokenDataStore: AuthTokenDataStore) {
                         navArgument("ingestId")       { type = NavType.StringType },
                     ),
                 ) { back ->
+                    val jurisdictionId = back.arguments?.getString("jurisdictionId") ?: ""
                     AnalysisScreen(
-                        jurisdictionId = back.arguments?.getString("jurisdictionId") ?: "",
+                        jurisdictionId = jurisdictionId,
                         ingestId       = back.arguments?.getString("ingestId") ?: "",
                         onBack         = { navController.popBackStack() },
+                        onNavigateToChat = { query ->
+                            navController.navigate(Screen.Chat.createRoute(jurisdictionId))
+                        },
                     )
-                }
-
-                composable(Screen.Vault.route) {
-                    VaultScreen(onBack = { navController.popBackStack() })
                 }
             }
         }

@@ -19,6 +19,13 @@ class AuthInterceptor @Inject constructor(
         } else {
             chain.request()
         }
-        return chain.proceed(request)
+
+        val response = chain.proceed(request)
+
+        if (response.code == 401) {
+            runBlocking { tokenDataStore.clearToken() }
+        }
+
+        return response
     }
 }

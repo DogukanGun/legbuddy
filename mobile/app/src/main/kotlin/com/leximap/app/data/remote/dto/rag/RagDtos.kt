@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class QueryRequestDto(
-    val query: String,
+    val message: String,
     @SerialName("jurisdiction_id") val jurisdictionId: String? = null,
     @SerialName("plain_english") val plainEnglish: Boolean = false,
 )
@@ -13,14 +13,14 @@ data class QueryRequestDto(
 @Serializable
 data class CitationDto(
     val source: String,
-    val text: String,
+    @SerialName("text_excerpt") val text: String,
     val page: Int? = null,
     val score: Float? = null,
 )
 
 @Serializable
 data class QueryResponseDto(
-    val answer: String,
+    @SerialName("response") val answer: String,
     val citations: List<CitationDto> = emptyList(),
     @SerialName("plain_english") val plainEnglish: Boolean = false,
 )

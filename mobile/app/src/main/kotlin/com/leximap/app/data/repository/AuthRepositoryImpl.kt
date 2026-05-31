@@ -19,7 +19,7 @@ class AuthRepositoryImpl @Inject constructor(
         safeApiCall { api.register(RegisterRequestDto(email, password, username)) }
 
     override suspend fun login(username: String, password: String): ApiResult<String> {
-        val result = safeApiCall { api.login(LoginRequestDto(username, password)) }
+        val result = safeApiCall { api.login(LoginRequestDto(email = username, password = password)) }
         return when (result) {
             is ApiResult.Success -> {
                 tokenDataStore.saveToken(result.data.accessToken)

@@ -24,8 +24,7 @@ fun GlassCard(
         modifier = modifier
             .clip(GlassCardShape)
             .drawBehind { drawRect(GlassOverlay) }
-            .border(1.dp, GlassBorder, GlassCardShape)
-            .padding(16.dp),
+            .border(1.dp, GlassBorder, GlassCardShape),
         content = content,
     )
 }

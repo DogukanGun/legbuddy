@@ -3,8 +3,6 @@ package com.leximap.app.ui.navigation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.DocumentScanner
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -22,8 +20,6 @@ import com.leximap.app.ui.theme.Secondary
 private data class NavItem(val screen: Screen, val label: String, val icon: ImageVector)
 
 private val navItems = listOf(
-    NavItem(Screen.Dashboard, "Dashboard", Icons.Filled.Home),
-    NavItem(Screen.Graph,     "Graph",     Icons.Filled.Hub),
     NavItem(Screen.Scan,      "Scan",      Icons.Filled.DocumentScanner),
     NavItem(Screen.Chat,      "Chat",      Icons.Filled.Chat),
 )

@@ -28,10 +28,14 @@ class LegalLLMClient:
             self._anthropic = anthropic.Anthropic(api_key=self._cfg.ANTHROPIC_API_KEY)
             self._model = self._cfg.ANTHROPIC_MODEL
         else:
-            if not self._cfg.OPENAI_API_KEY:
+            base_url = self._cfg.OPENAI_BASE_URL or None
+            if not self._cfg.OPENAI_API_KEY and not base_url:
                 raise RuntimeError("OPENAI_API_KEY not set")
             import openai  # type: ignore
-            self._openai = openai.OpenAI(api_key=self._cfg.OPENAI_API_KEY)
+            self._openai = openai.OpenAI(
+                api_key=self._cfg.OPENAI_API_KEY or "ollama",
+                base_url=base_url,
+            )
             self._model = self._cfg.OPENAI_MODEL
         self._initialized = True
 

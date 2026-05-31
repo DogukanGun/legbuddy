@@ -153,7 +153,7 @@ async def list_schedules(
     return scheduler.list_schedules()
 
 
-@router.delete("/schedule/{schedule_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/schedule/{schedule_id}", status_code=status.HTTP_204_NO_CONTENT, response_model=None)
 async def delete_schedule(
     schedule_id: str,
     _: User = Depends(get_admin_user),

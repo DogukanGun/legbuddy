@@ -43,11 +43,11 @@ logger = logging.getLogger("scrape_all")
 
 JURISDICTION_CONFIGS = [
     {
-        "name": "Germany — Federal Law",
+        "name": "Germany",
         "region": "DE",
         "country_code": "DE",
         "content_types": ["statute", "court_decision", "regulation"],
-        "sources": ["germany_statutes", "germany_court"],
+        "sources": ["germany_curated", "germany_statutes", "germany_court"],
     },
     {
         "name": "European Union",

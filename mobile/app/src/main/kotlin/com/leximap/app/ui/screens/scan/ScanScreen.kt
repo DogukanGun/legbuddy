@@ -8,23 +8,31 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -63,8 +71,6 @@ fun ScanScreen(
             .fillMaxSize()
             .background(Background),
     ) {
-        LexiTopBar(title = "Scan Document")
-        HorizontalDivider(color = OutlineVariant, thickness = 1.dp)
 
         if (!cameraPermission.status.isGranted) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -82,11 +88,7 @@ fun ScanScreen(
         val context = LocalContext.current
         val lifecycleOwner = LocalLifecycleOwner.current
 
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .weight(1f),
-        ) {
+        Box(Modifier.fillMaxSize().weight(1f)) {
             AndroidView(
                 factory = { ctx ->
                     val previewView = PreviewView(ctx)
@@ -107,7 +109,23 @@ fun ScanScreen(
                 },
                 modifier = Modifier.fillMaxSize(),
             )
+            LexiTopBar(title = "Scan Document", onBack = {})
             ScanOverlay(Modifier.fillMaxSize())
+            AutoDetectPill(Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp))
+            if (state is ScanUiState.Processing) {
+                FloatingEntityCard(
+                    "PARTIES", "Master Lease", Tertiary,
+                    Modifier.align(Alignment.TopStart).offset(16.dp, 80.dp)
+                )
+                FloatingEntityCard(
+                    "LIABILITY", "$15M USD", Secondary,
+                    Modifier.align(Alignment.TopEnd).offset(-16.dp, 120.dp)
+                )
+                FloatingEntityCard(
+                    "DEADLINE", "Net 30 Days", Error,
+                    Modifier.align(Alignment.BottomStart).offset(16.dp, -96.dp)
+                )
+            }
         }
 
         Column(
@@ -192,13 +210,20 @@ fun ScanScreen(
 
 @Composable
 private fun ScanOverlay(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "scan")
+    val scanY by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(2000), RepeatMode.Restart),
+        label = "scanY",
+    )
     Canvas(modifier) {
         val cornerLen = 40.dp.toPx()
         val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Square)
         val inset = 48.dp.toPx()
         val left = inset; val top = inset
         val right = size.width - inset; val bottom = size.height - inset
-        val c = Color(0xFFB3C5FF)
+        val c = Secondary.value.toLong().let { Color(it or 0xFF000000) }
 
         // Top-left
         drawLine(c, Offset(left, top), Offset(left + cornerLen, top), strokeWidth = stroke.width)
@@ -212,5 +237,51 @@ private fun ScanOverlay(modifier: Modifier = Modifier) {
         // Bottom-right
         drawLine(c, Offset(right, bottom), Offset(right - cornerLen, bottom), strokeWidth = stroke.width)
         drawLine(c, Offset(right, bottom), Offset(right, bottom - cornerLen), strokeWidth = stroke.width)
+
+        // Animated scan line
+        val lineY = top + (bottom - top) * scanY
+        drawLine(c, Offset(left, lineY), Offset(right, lineY), strokeWidth = 2.dp.toPx())
+    }
+}
+
+@Composable
+private fun AutoDetectPill(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "dot")
+    val dotAlpha by transition.animateFloat(
+        initialValue = 0.3f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(800), RepeatMode.Reverse),
+        label = "dotAlpha",
+    )
+    Box(
+        modifier
+            .background(SurfaceContainer.copy(alpha = 0.7f), RoundedCornerShape(50.dp))
+            .padding(12.dp, 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(
+                Modifier
+                    .size(8.dp)
+                    .background(Tertiary, CircleShape)
+                    .alpha(dotAlpha)
+            )
+            Text("AUTO-DETECT ACTIVE", style = MaterialTheme.typography.labelSmall, color = OnSurfaceVariant, fontFamily = FontFamily.Monospace)
+        }
+    }
+}
+
+@Composable
+private fun FloatingEntityCard(label: String, value: String, tint: Color, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .background(SurfaceContainer.copy(alpha = 0.8f), RoundedCornerShape(8.dp))
+            .border(1.dp, Outline.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+            .padding(8.dp),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(label, style = MaterialTheme.typography.labelSmall, color = tint, fontSize = MaterialTheme.typography.labelSmall.fontSize * 0.8f)
+            Text(value, style = MaterialTheme.typography.bodySmall, color = OnSurface, fontFamily = FontFamily.Monospace)
+        }
     }
 }

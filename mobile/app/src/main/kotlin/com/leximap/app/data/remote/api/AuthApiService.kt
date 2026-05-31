@@ -13,7 +13,7 @@ interface AuthApiService {
     @POST("auth/register")
     suspend fun register(@Body body: RegisterRequestDto): Response<Unit>
 
-    @POST("auth/token")
+    @POST("auth/login")
     suspend fun login(@Body body: LoginRequestDto): Response<TokenResponseDto>
 
     @GET("auth/me")

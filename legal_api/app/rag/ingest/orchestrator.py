@@ -96,20 +96,23 @@ class IngestOrchestrator:
             status.progress = 0.60
 
             status.progress = 0.65
-            G = await self.graph_builder.build_full(chunks)
-            status.entity_count = G.number_of_nodes()
-            status.progress = 0.90
+            if os.getenv("ENABLE_KG_INGEST", "true").lower() in ("true", "1", "yes"):
+                G = await self.graph_builder.build_full(chunks)
+                status.entity_count = G.number_of_nodes()
+                status.progress = 0.90
 
-            existing_G = self.graph_builder.load()
-            if existing_G is not None:
-                G = _merge_graphs(existing_G, G)
-                self.graph_builder.compute_communities(G)
-                self.graph_builder.compute_pagerank(G)
+                existing_G = self.graph_builder.load()
+                if existing_G is not None:
+                    G = _merge_graphs(existing_G, G)
+                    self.graph_builder.compute_communities(G)
+                    self.graph_builder.compute_pagerank(G)
 
-            await asyncio.get_event_loop().run_in_executor(None, self.graph_builder.save, G)
+                await asyncio.get_event_loop().run_in_executor(None, self.graph_builder.save, G)
+                logger.info("[%s] Ingest done: %d chunks, %d entities", ingest_id, len(chunks), G.number_of_nodes())
+            else:
+                logger.info("[%s] Ingest done: %d chunks (KG skipped via ENABLE_KG_INGEST=false)", ingest_id, len(chunks))
             status.progress = 1.0
             status.status = "done"
-            logger.info("[%s] Ingest done: %d chunks, %d entities", ingest_id, len(chunks), G.number_of_nodes())
 
         except Exception as e:
             logger.error("[%s] Ingest failed: %s", ingest_id, e)
@@ -117,7 +120,7 @@ class IngestOrchestrator:
             status.error = str(e)
 
     async def _run_ingest_text(self, ingest_id: str, text: str, filename: str) -> None:
-        MAX_CHUNKS = 200
+        MAX_CHUNKS = int(os.getenv("MAX_CHUNKS_PER_DOC", "200"))
 
         status = self._status[ingest_id]
         try:
@@ -151,27 +154,30 @@ class IngestOrchestrator:
             self.bm25.save()
             status.progress = 0.60
 
-            # Graph building requires LLM — skip gracefully if unavailable
+            # Graph building requires LLM — skip gracefully if unavailable or disabled
             entity_count = 0
-            try:
-                status.progress = 0.65
-                G = await self.graph_builder.build_full(chunks)
-                entity_count = G.number_of_nodes()
-                status.entity_count = entity_count
-                status.progress = 0.90
+            if os.getenv("ENABLE_KG_INGEST", "true").lower() not in ("true", "1", "yes"):
+                logger.info("[%s] Skipping graph build (ENABLE_KG_INGEST=false)", ingest_id)
+            else:
+                try:
+                    status.progress = 0.65
+                    G = await self.graph_builder.build_full(chunks)
+                    entity_count = G.number_of_nodes()
+                    status.entity_count = entity_count
+                    status.progress = 0.90
 
-                existing_G = self.graph_builder.load()
-                if existing_G is not None:
-                    G = _merge_graphs(existing_G, G)
-                    self.graph_builder.compute_communities(G)
-                    self.graph_builder.compute_pagerank(G)
+                    existing_G = self.graph_builder.load()
+                    if existing_G is not None:
+                        G = _merge_graphs(existing_G, G)
+                        self.graph_builder.compute_communities(G)
+                        self.graph_builder.compute_pagerank(G)
 
-                self.graph_builder.save(G)
-            except RuntimeError as e:
-                if "API_KEY" in str(e) or "not set" in str(e):
-                    logger.info("[%s] Skipping graph build (no LLM key configured)", ingest_id)
-                else:
-                    raise
+                    self.graph_builder.save(G)
+                except RuntimeError as e:
+                    if "API_KEY" in str(e) or "not set" in str(e):
+                        logger.info("[%s] Skipping graph build (no LLM key configured)", ingest_id)
+                    else:
+                        raise
 
             status.progress = 1.0
             status.status = "done"

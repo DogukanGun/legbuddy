@@ -12,6 +12,9 @@ def get_scraper(source: str, max_docs: int | None = None) -> Optional[BaseScrape
     if source == "germany_statutes":
         from app.scraping.sources.germany import GermanyStatuteScraper
         return GermanyStatuteScraper()
+    elif source == "germany_curated":
+        from app.scraping.sources.germany import GermanyCuratedStatuteScraper
+        return GermanyCuratedStatuteScraper()
     elif source == "germany_court":
         from app.scraping.sources.germany import GermanyCourtScraper
         return GermanyCourtScraper(max_judgements=max_docs)
@@ -41,6 +44,7 @@ def get_scraper(source: str, max_docs: int | None = None) -> Optional[BaseScrape
 
 AVAILABLE_SOURCES = [
     "germany_statutes",
+    "germany_curated",
     "germany_court",
     "eurlex",
     "usa_govinfo",

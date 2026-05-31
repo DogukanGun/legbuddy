@@ -19,6 +19,8 @@ class LegalRagConfig:
         self.ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6")
         self.OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
         self.OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o")
+        # Optional: point the OpenAI client at a compatible endpoint (e.g. Ollama at http://localhost:11434/v1)
+        self.OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "")
         self.LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.1"))
 
         # Embedding / retrieval

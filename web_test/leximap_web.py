@@ -227,7 +227,7 @@ class LexiAPI:
 
     def post(self, path: str, json: Any = None, **kwargs) -> tuple[Any, str | None]:
         try:
-            r = requests.post(self._url(path), headers=self._headers, json=json, timeout=60, **kwargs)
+            r = requests.post(self._url(path), headers=self._headers, json=json, timeout=180, **kwargs)
             if r.ok:
                 try:
                     return r.json(), None
@@ -328,10 +328,16 @@ def _parse_clauses(response_text: str) -> list[dict]:
     return clauses
 
 
+_CITATION_MIN_SCORE = 0.10
+
+
 def _render_citations(citations: list) -> None:
     if not citations:
         return
-    for i, c in enumerate(citations):
+    relevant = [c for c in citations if (c.get("score") or 0) >= _CITATION_MIN_SCORE]
+    if not relevant:
+        return
+    for i, c in enumerate(relevant):
         source  = (c.get("source") or "Unknown")[:40]
         section = c.get("section", "")
         excerpt = c.get("text_excerpt", "") or c.get("text", "")
@@ -761,8 +767,8 @@ def screen_analysis() -> None:
             unsafe_allow_html=True,
         )
 
-    # Citations row
-    if citations:
+    # Citations row — only if at least one passes the relevance threshold
+    if any((c.get("score") or 0) >= _CITATION_MIN_SCORE for c in (citations or [])):
         st.markdown("<span style='font-size:0.7rem; font-weight:700; letter-spacing:0.08em; color:#c7c6ca;'>SOURCES</span>", unsafe_allow_html=True)
         _render_citations(citations)
 

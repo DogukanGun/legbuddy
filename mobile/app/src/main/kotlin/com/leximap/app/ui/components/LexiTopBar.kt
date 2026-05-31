@@ -35,8 +35,8 @@ fun LexiTopBar(
             }
         }
         Text(
-            text = title.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
             color = OnSurface,
         )
         Spacer(Modifier.weight(1f))
